@@ -1,0 +1,13 @@
+{
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_dim": 384,
+  "llm_model": "mistral",
+  "confidence_threshold": 0.35,
+  "top_k": 3,
+  "temperature": 0.3,
+  "max_tokens": 512,
+  "kb_size_en": 75,
+  "kb_size_fr": 75,
+  "mean_latency_s": 5.76,
+  "p95_latency_s": 9.15
+}
