@@ -27,3 +27,13 @@ To run the pipeline and view the generated graphs alongside dimensionality reduc
    jupyter notebook Final_NLP_Chatbot_Project.ipynb
    ```
 2. Navigate to "Run All Cells" to sequentially observe the tf-idf feature matrices, classification reports, and chatbot interaction tests.
+
+## Interactive Web UI
+
+You can interact directly with the trained Classical ML Intent Engine and Semantic Retriever through a sleek, FastAPI-powered web interface. To launch it:
+
+```bash
+bash start.sh
+```
+
+Navigate to `http://127.0.0.1:7860` in your web browser. This interface runs purely on the classical ML models (Zero LLMs used) allowing you to test Safe vs Diagnostic queries dynamically!

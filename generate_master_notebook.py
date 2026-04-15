@@ -276,6 +276,25 @@ for q in test_queries:
 cells.append(nbf.v4.new_code_cell(code_part7))
 
 nb.cells = cells
+
+# Section 4 - Model Artifact Serialization
+cells.append(nbf.v4.new_markdown_cell('## Part 4: Exporting Models\\nWe export the trained Machine Learning components into `.pkl` artifacts for the decoupled Web UI inference pipeline.'))
+
+code_part8 = """
+import joblib
+import os
+
+os.makedirs('models/saved_ml', exist_ok=True)
+
+joblib.dump(tfidf, 'models/saved_ml/tfidf_vectorizer.pkl')
+joblib.dump(scaler, 'models/saved_ml/scaler.pkl')
+joblib.dump(pca, 'models/saved_ml/pca_model.pkl')
+joblib.dump(lr_pca, 'models/saved_ml/logistic_regression_pca.pkl')
+
+print("ML Models successfully exported to models/saved_ml/.")
+"""
+cells.append(nbf.v4.new_code_cell(code_part8))
+
 with open('Final_NLP_Chatbot_Project.ipynb', 'w', encoding='utf-8') as f:
     nbf.write(nb, f)
 
