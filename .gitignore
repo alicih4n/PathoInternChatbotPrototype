@@ -9,3 +9,6 @@ __pycache__/
 
 # Claude Code session data
 .claude/
+
+# Generated PDFs
+Source PDFs/
