@@ -2,11 +2,10 @@
 # Install: pip install -r requirements.txt
 
 sentence-transformers>=5.4.0
-ollama>=0.6.1
 langdetect>=1.0.9
 numpy>=2.4.0
-fastapi>=0.128.0
-uvicorn>=0.40.0
-requests>=2.32.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+nltk>=3.8.1
 jupyter>=1.1.0
 ipykernel>=7.1.0
