@@ -84,9 +84,13 @@ def main():
     exclude_dirs = {'.git', '.venv', 'data', '__pycache__', '.pytest_cache', '.idea', '.vscode'}
     exclude_files = {'convert_to_pdf.py'}
     
+    pdf_dir = os.path.join(root_dir, "Source PDFs")
+    if not os.path.exists(pdf_dir):
+        os.makedirs(pdf_dir)
+        
     for root, dirs, files in os.walk(root_dir):
         # Filter directories
-        dirs[:] = [d for d in dirs if d not in exclude_dirs]
+        dirs[:] = [d for d in dirs if d not in exclude_dirs and d != "Source PDFs"]
         
         for file in files:
             if file in exclude_files or file.startswith('.'):
@@ -103,8 +107,12 @@ def main():
                 print(f"Skipping binary file: {file}")
                 continue
                 
-            output_path = os.path.splitext(filepath)[0] + ".pdf"
-            print(f"Converting {file} to {os.path.basename(output_path)}...")
+            # Save into the Source PDFs folder
+            rel_path = os.path.relpath(filepath, root_dir)
+            pdf_filename = os.path.splitext(rel_path.replace(os.sep, '_'))[0] + ".pdf"
+            output_path = os.path.join(pdf_dir, pdf_filename)
+            
+            print(f"Converting {file} to Source PDFs/{pdf_filename}...")
             
             if file.endswith('.ipynb'):
                 convert_notebook_to_pdf(filepath, output_path)
