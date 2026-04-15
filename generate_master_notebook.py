@@ -161,7 +161,7 @@ y_pred_nb = nb_model.predict(X_test_tfidf)
 print(f"Naive Bayes Accuracy: {accuracy_score(y_test, y_pred_nb):.4f}")
 
 # SVD + Logistic Regression
-svd = TruncatedSVD(n_components=100, random_state=42)
+svd = TruncatedSVD(n_components=30, random_state=42)
 X_train_svd = svd.fit_transform(X_train_tfidf)
 X_test_svd = svd.transform(X_test_tfidf)
 
@@ -175,7 +175,7 @@ scaler = StandardScaler(with_mean=False)
 X_train_scaled = scaler.fit_transform(X_train_tfidf.toarray())
 X_test_scaled = scaler.transform(X_test_tfidf.toarray())
 
-pca = PCA(n_components=100, random_state=42)
+pca = PCA(n_components=30, random_state=42)
 X_train_pca = pca.fit_transform(X_train_scaled)
 X_test_pca = pca.transform(X_test_scaled)
 
